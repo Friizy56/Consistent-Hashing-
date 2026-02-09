@@ -41,6 +41,10 @@ class ConsistentHashRing:
             if key in self.ring:
                 del self.ring[key]
                 self.sorted_keys.remove(key)
+                
+        for k in keys_to_redistribute:
+            new_node = self.get_node(k)
+            self.data[new_node].add(k)
 
     def get_node(self, key_str):
         if not self.ring:
